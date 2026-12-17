@@ -1,34 +1,282 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Environment" path="res://scenes/arena_sky.tres" id="2_sky"]
+[ext_resource type="Theme" path="res://scenes/hud_theme.tres" id="3_theme"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Floor.gltf" id="m_floor"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Wall.gltf" id="m_wall"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Wall_Target.gltf" id="m_wall_target"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Wall_Window_Open.gltf" id="m_wall_window"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/target.gltf" id="m_target"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/target_small.gltf" id="m_target_small"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/target_stand_A.gltf" id="m_stand"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Box_A.gltf" id="m_box_a"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Box_B.gltf" id="m_box_b"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Barrel_A.gltf" id="m_barrel"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Pillar_A.gltf" id="m_pillar"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_fantasy_weapons/wand_A.gltf" id="m_wand"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Magic1.ogg" id="s_Cast"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Hit1.ogg" id="s_Strike"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/error_style_1_001.ogg" id="s_Dud"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/PowerUp1.ogg" id="s_Refill"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Bonus.ogg" id="s_Cleared"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Jump.ogg" id="s_Hop"]
 
-[sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
-[sub_resource type="BoxMesh" id="R2"]
-size = Vector3(20, 1, 20)
 [sub_resource type="BoxShape3D" id="R3"]
 size = Vector3(20, 1, 20)
 [sub_resource type="CapsuleShape3D" id="R4"]
 radius = 0.35
 height = 1.6
-[sub_resource type="BoxMesh" id="R5"]
-size = Vector3(1, 1, 1)
+[sub_resource type="BoxShape3D" id="WallSide"]
+size = Vector3(20.5, 4, 0.5)
+[sub_resource type="BoxShape3D" id="CrateHit"]
+size = Vector3(0.5, 0.5, 0.5)
+[sub_resource type="BoxShape3D" id="BarrelHit"]
+size = Vector3(0.9, 1, 0.9)
+[sub_resource type="BoxShape3D" id="PillarHit"]
+size = Vector3(0.6, 4, 0.6)
+[sub_resource type="BoxShape3D" id="StandHit"]
+size = Vector3(1, 2, 0.5)
+[sub_resource type="StandardMaterial3D" id="GlowMat"]
+shading_mode = 0
+albedo_color = Color(0.85, 0.55, 1, 1)
+emission_enabled = true
+emission = Color(0.68, 0.25, 0.87, 1)
+emission_energy_multiplier = 4.0
+[sub_resource type="SphereMesh" id="GlowBall"]
+material = SubResource("GlowMat")
+radius = 0.035
+height = 0.07
+radial_segments = 12
+rings = 6
+[sub_resource type="StyleBoxFlat" id="PanelLook"]
+bg_color = Color(0.137, 0.11, 0.216, 0.86)
+border_width_left = 6
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
 
 [node name="Opener" type="Node3D"]
 script = ExtResource("1_opener")
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 32, 0)
+rotation_degrees = Vector3(-50, 35, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
 [node name="SkyFill" type="WorldEnvironment" parent="."]
-environment = SubResource("R1")
+environment = ExtResource("2_sky")
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-[node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
-mesh = SubResource("R2")
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
+[node name="Tiles" type="Node3D" parent="Deck"]
+[node name="Tile1" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+[node name="Tile2" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+[node name="Tile3" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 0)
+[node name="Tile4" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+[node name="Tile5" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
+[node name="Tile6" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -8)
+[node name="Tile7" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -4)
+[node name="Tile8" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
+[node name="Tile9" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+[node name="Tile10" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 8)
+[node name="Tile11" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+[node name="Tile12" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
+[node name="Tile13" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+[node name="Tile14" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+[node name="Tile15" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8)
+[node name="Tile16" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
+[node name="Tile17" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+[node name="Tile18" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+[node name="Tile19" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+[node name="Tile20" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 8)
+[node name="Tile21" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+[node name="Tile22" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -4)
+[node name="Tile23" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+[node name="Tile24" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+[node name="Tile25" parent="Deck/Tiles" instance=ExtResource("m_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+[node name="Bounds" type="StaticBody3D" parent="."]
+[node name="NorthHit" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 2, -10.25)
+shape = SubResource("WallSide")
+[node name="North1" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -8, 0, -10.25)
+[node name="North2" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -4, 0, -10.25)
+[node name="North3" parent="Bounds" instance=ExtResource("m_wall_target")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, -10.25)
+[node name="North4" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 4, 0, -10.25)
+[node name="North5" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 8, 0, -10.25)
+[node name="SouthHit" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 0, 2, 10.25)
+shape = SubResource("WallSide")
+[node name="South1" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -8, 0, 10.25)
+[node name="South2" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, -4, 0, 10.25)
+[node name="South3" parent="Bounds" instance=ExtResource("m_wall_window")]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 0, 0, 10.25)
+[node name="South4" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 4, 0, 10.25)
+[node name="South5" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 8, 0, 10.25)
+[node name="WestHit" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10.25, 2, 0)
+shape = SubResource("WallSide")
+[node name="West1" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10.25, 0, -8)
+[node name="West2" parent="Bounds" instance=ExtResource("m_wall_window")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10.25, 0, -4)
+[node name="West3" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10.25, 0, 0)
+[node name="West4" parent="Bounds" instance=ExtResource("m_wall_window")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10.25, 0, 4)
+[node name="West5" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, -10.25, 0, 8)
+[node name="EastHit" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 10.25, 2, 0)
+shape = SubResource("WallSide")
+[node name="East1" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 10.25, 0, -8)
+[node name="East2" parent="Bounds" instance=ExtResource("m_wall_window")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 10.25, 0, -4)
+[node name="East3" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 10.25, 0, 0)
+[node name="East4" parent="Bounds" instance=ExtResource("m_wall_window")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 10.25, 0, 4)
+[node name="East5" parent="Bounds" instance=ExtResource("m_wall")]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 10.25, 0, 8)
+[node name="Props" type="Node3D" parent="."]
+[node name="CrateA" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.9659, 0, 0.2588, 0, 1, 0, -0.2588, 0, 0.9659, -3, 0, -4.5)
+[node name="Look" parent="Props/CrateA" instance=ExtResource("m_box_a")]
+[node name="Hit" type="CollisionShape3D" parent="Props/CrateA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CrateHit")
+[node name="CrateB" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, -3.5, 0, -5.2)
+[node name="Look" parent="Props/CrateB" instance=ExtResource("m_box_b")]
+[node name="Hit" type="CollisionShape3D" parent="Props/CrateB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CrateHit")
+[node name="CrateC" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, -3.2, 0.51, -4.8)
+[node name="Look" parent="Props/CrateC" instance=ExtResource("m_box_a")]
+[node name="Hit" type="CollisionShape3D" parent="Props/CrateC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CrateHit")
+[node name="CrateD" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, 3.8, 0, -7.5)
+[node name="Look" parent="Props/CrateD" instance=ExtResource("m_box_b")]
+[node name="Hit" type="CollisionShape3D" parent="Props/CrateD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CrateHit")
+[node name="CrateE" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -7, 0, 3)
+[node name="Look" parent="Props/CrateE" instance=ExtResource("m_box_a")]
+[node name="Hit" type="CollisionShape3D" parent="Props/CrateE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("CrateHit")
+[node name="BarrelA" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -6.5, 0.5, -8)
+[node name="Look" parent="Props/BarrelA" instance=ExtResource("m_barrel")]
+[node name="Hit" type="CollisionShape3D" parent="Props/BarrelA"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 0)
+shape = SubResource("BarrelHit")
+[node name="BarrelB" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 5.5, 0.5, -2.5)
+[node name="Look" parent="Props/BarrelB" instance=ExtResource("m_barrel")]
+[node name="Hit" type="CollisionShape3D" parent="Props/BarrelB"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 0)
+shape = SubResource("BarrelHit")
+[node name="BarrelC" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 6.5, 0.5, -3.5)
+[node name="Look" parent="Props/BarrelC" instance=ExtResource("m_barrel")]
+[node name="Hit" type="CollisionShape3D" parent="Props/BarrelC"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 0)
+shape = SubResource("BarrelHit")
+[node name="BarrelD" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 7, 0.5, 6)
+[node name="Look" parent="Props/BarrelD" instance=ExtResource("m_barrel")]
+[node name="Hit" type="CollisionShape3D" parent="Props/BarrelD"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, 0)
+shape = SubResource("BarrelHit")
+[node name="PillarNW" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -5, 0, -6)
+[node name="Look" parent="Props/PillarNW" instance=ExtResource("m_pillar")]
+[node name="Hit" type="CollisionShape3D" parent="Props/PillarNW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+shape = SubResource("PillarHit")
+[node name="PillarNE" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 5, 0, -6)
+[node name="Look" parent="Props/PillarNE" instance=ExtResource("m_pillar")]
+[node name="Hit" type="CollisionShape3D" parent="Props/PillarNE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+shape = SubResource("PillarHit")
+[node name="PillarSW" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -5, 0, 5)
+[node name="Look" parent="Props/PillarSW" instance=ExtResource("m_pillar")]
+[node name="Hit" type="CollisionShape3D" parent="Props/PillarSW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+shape = SubResource("PillarHit")
+[node name="PillarSE" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 5, 0, 5)
+[node name="Look" parent="Props/PillarSE" instance=ExtResource("m_pillar")]
+[node name="Hit" type="CollisionShape3D" parent="Props/PillarSE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+shape = SubResource("PillarHit")
+[node name="StandW" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, -7.5, 0, -6)
+[node name="Look" parent="Props/StandW" instance=ExtResource("m_stand")]
+[node name="Hit" type="CollisionShape3D" parent="Props/StandW"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("StandHit")
+[node name="StandE" type="StaticBody3D" parent="Props"]
+transform = Transform3D(0.9397, 0, -0.342, 0, 1, 0, 0.342, 0, 0.9397, 7.5, 0, -6)
+[node name="Look" parent="Props/StandE" instance=ExtResource("m_stand")]
+[node name="Hit" type="CollisionShape3D" parent="Props/StandE"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("StandHit")
+[node name="Plinker1" parent="Props" instance=ExtResource("m_target_small")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -2, 0, -9.3)
+[node name="Plinker2" parent="Props" instance=ExtResource("m_target_small")]
+transform = Transform3D(0.9659, 0, -0.2588, 0, 1, 0, 0.2588, 0, 0.9659, 2.2, 0, -9.4)
+[node name="Plinker3" parent="Props" instance=ExtResource("m_target_small")]
+transform = Transform3D(0.342, 0, 0.9397, 0, 1, 0, -0.9397, 0, 0.342, -8.5, 0, -1)
+[node name="Plinker4" parent="Props" instance=ExtResource("m_target_small")]
+transform = Transform3D(0.1736, 0, -0.9848, 0, 1, 0, 0.9848, 0, 0.1736, 8.6, 0, 1.5)
 [node name="Walker" type="CharacterBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 [node name="WalkerHit" type="CollisionShape3D" parent="Walker"]
@@ -37,6 +285,197 @@ shape = SubResource("R4")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
 [node name="GazeEye" type="Camera3D" parent="Walker/GazePivot"]
 current = true
-[node name="ShotMark" type="MeshInstance3D" parent="."]
+fov = 72.0
+[node name="Caster" type="Node3D" parent="Walker/GazePivot/GazeEye"]
+transform = Transform3D(1, 0, 0, 0, 0.2588, 0.9659, 0, -0.9659, 0.2588, 0.26, -0.24, -0.42)
+[node name="Wand" parent="Walker/GazePivot/GazeEye/Caster" instance=ExtResource("m_wand")]
+transform = Transform3D(0.45, 0, 0, 0, 0.45, 0, 0, 0, 0.45, 0, -0.12, 0)
+[node name="Tip" type="Marker3D" parent="Walker/GazePivot/GazeEye/Caster"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+[node name="Flare" type="OmniLight3D" parent="Walker/GazePivot/GazeEye/Caster/Tip"]
+light_color = Color(0.78, 0.45, 1, 1)
+light_energy = 0.0
+omni_range = 4.0
+[node name="FlareGlow" type="MeshInstance3D" parent="Walker/GazePivot/GazeEye/Caster/Tip"]
+visible = false
+cast_shadow = 0
+mesh = SubResource("GlowBall")
+[node name="ShotMark" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -6)
-mesh = SubResource("R5")
+[node name="MarkBody" parent="ShotMark" instance=ExtResource("m_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+[node name="MarkStand" parent="Props" instance=ExtResource("m_pillar")]
+transform = Transform3D(0.25, 0, 0, 0, 0.12, 0, 0, 0, 0.25, 0, 0, -6.15)
+[node name="Sounds" type="Node" parent="."]
+[node name="Cast" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_Cast")
+volume_db = -10.0
+[node name="Strike" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_Strike")
+volume_db = -6.0
+[node name="Dud" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_Dud")
+volume_db = -12.0
+[node name="Refill" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_Refill")
+volume_db = -10.0
+[node name="Cleared" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_Cleared")
+volume_db = -8.0
+[node name="Hop" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("s_Hop")
+volume_db = -14.0
+[node name="Overlay" type="CanvasLayer" parent="."]
+[node name="Hud" type="Control" parent="Overlay"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("3_theme")
+[node name="Aim" type="Label" parent="Overlay"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -26.0
+offset_right = 20.0
+offset_bottom = 22.0
+pivot_offset = Vector2(20, 24)
+theme = ExtResource("3_theme")
+theme_override_font_sizes/font_size = 48
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+[node name="StatusBox" type="PanelContainer" parent="Overlay/Hud"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 20.0
+offset_right = 360.0
+offset_bottom = 124.0
+theme_override_styles/panel = SubResource("PanelLook")
+[node name="Lines" type="VBoxContainer" parent="Overlay/Hud/StatusBox"]
+layout_mode = 2
+theme_override_constants/separation = 2
+[node name="Title" type="Label" parent="Overlay/Hud/StatusBox/Lines"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.55, 0.95, 1)
+text = "FPS COMBAT"
+[node name="Readout" type="Label" parent="Overlay/Hud/StatusBox/Lines"]
+layout_mode = 2
+text = "Mark 4/4  Rounds 6/6"
+[node name="MarkPips" type="HBoxContainer" parent="Overlay/Hud/StatusBox/Lines"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_constants/separation = 6
+[node name="AmmoBox" type="PanelContainer" parent="Overlay/Hud"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -118.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("PanelLook")
+[node name="Rows" type="VBoxContainer" parent="Overlay/Hud/AmmoBox"]
+layout_mode = 2
+theme_override_constants/separation = 0
+[node name="Count" type="Label" parent="Overlay/Hud/AmmoBox/Rows"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "6 / 6"
+[node name="RoundPips" type="HBoxContainer" parent="Overlay/Hud/AmmoBox/Rows"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+theme_override_constants/separation = 8
+[node name="Notice" type="Label" parent="Overlay/Hud"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -196.0
+offset_right = 400.0
+offset_bottom = -146.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+[node name="Banner" type="Label" parent="Overlay/Hud"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 140.0
+offset_right = 400.0
+offset_bottom = 230.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "Hit the target four times
+Leap reloads at zero rounds"
+horizontal_alignment = 1
+[node name="Credit" type="Label" parent="Overlay/Hud"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -52.0
+offset_right = 360.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.82, 0.78, 0.92, 0.7)
+text = "Made with Blazium"
+[node name="Veil" type="ColorRect" parent="Overlay"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.137, 0.11, 0.216, 0.72)
+[node name="VeilText" type="Label" parent="Overlay/Veil"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -90.0
+offset_right = 300.0
+offset_bottom = 90.0
+theme = ExtResource("3_theme")
+theme_override_font_sizes/font_size = 64
+text = "Paused
+Esc to resume"
+horizontal_alignment = 1
+vertical_alignment = 1
+[node name="VeilCredit" type="Label" parent="Overlay/Veil"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -90.0
+offset_right = 300.0
+offset_bottom = -50.0
+theme = ExtResource("3_theme")
+theme_override_colors/font_color = Color(0.82, 0.55, 0.95, 1)
+text = "Made with Blazium"
+horizontal_alignment = 1

@@ -1,32 +1,115 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
-[sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
-ambient_light_color = Color(0.62, 0.66, 0.72, 1)
+[ext_resource type="Environment" path="res://scenes/arena_sky.tres" id="1_sky"]
+[ext_resource type="Theme" path="res://scenes/hud_theme.tres" id="2_theme"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Floor.gltf" id="3_floor"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/target_small.gltf" id="4_target"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Box_A.gltf" id="5_box"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_prototype_bits/Barrel_A.gltf" id="6_barrel"]
 
-[sub_resource type="BoxMesh" id="R2"]
-size = Vector3(10, 0.2, 10)
 [sub_resource type="BoxShape3D" id="R3"]
-size = Vector3(10, 0.2, 10)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(1, 1, 1)
+size = Vector3(20, 0.2, 20)
+[sub_resource type="StyleBoxFlat" id="PanelLook"]
+bg_color = Color(0.137, 0.11, 0.216, 0.86)
+border_width_left = 6
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
 
 [node name="Follow" type="Node3D"]
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 32, 0)
+rotation_degrees = Vector3(-50, 35, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.2
+shadow_enabled = true
 [node name="SkyFill" type="WorldEnvironment" parent="."]
-environment = SubResource("R1")
+environment = ExtResource("1_sky")
 [node name="RigEye" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 8)
+transform = Transform3D(1, 0, 0, 0, 0.9063, 0.4226, 0, -0.4226, 0.9063, 0, 3.2, 4)
 current = true
 [node name="Deck" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
-[node name="DeckMesh" type="MeshInstance3D" parent="Deck"]
-mesh = SubResource("R2")
 [node name="DeckHit" type="CollisionShape3D" parent="Deck"]
 shape = SubResource("R3")
-[node name="NextMark" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -4)
-mesh = SubResource("R4")
+[node name="Tile1" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.4, -8)
+[node name="Tile2" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.4, -4)
+[node name="Tile3" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.4, 0)
+[node name="Tile4" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.4, 4)
+[node name="Tile5" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.4, 8)
+[node name="Tile6" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.4, -8)
+[node name="Tile7" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.4, -4)
+[node name="Tile8" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.4, 0)
+[node name="Tile9" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.4, 4)
+[node name="Tile10" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.4, 8)
+[node name="Tile11" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -8)
+[node name="Tile12" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, -4)
+[node name="Tile13" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+[node name="Tile14" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 4)
+[node name="Tile15" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 8)
+[node name="Tile16" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.4, -8)
+[node name="Tile17" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.4, -4)
+[node name="Tile18" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.4, 0)
+[node name="Tile19" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.4, 4)
+[node name="Tile20" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.4, 8)
+[node name="Tile21" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.4, -8)
+[node name="Tile22" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.4, -4)
+[node name="Tile23" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.4, 0)
+[node name="Tile24" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.4, 4)
+[node name="Tile25" parent="Deck" instance=ExtResource("3_floor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.4, 8)
+[node name="NextMark" parent="." instance=ExtResource("4_target")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, -4)
+[node name="CrateA" parent="." instance=ExtResource("5_box")]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, -2.2, 0, -3.5)
+[node name="BarrelA" parent="." instance=ExtResource("6_barrel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, -3)
+[node name="Overlay" type="CanvasLayer" parent="."]
+[node name="NoteBox" type="PanelContainer" parent="Overlay"]
+offset_top = 20.0
+offset_right = 620.0
+offset_bottom = 96.0
+theme = ExtResource("2_theme")
+theme_override_styles/panel = SubResource("PanelLook")
+[node name="Note" type="Label" parent="Overlay/NoteBox"]
+layout_mode = 2
+text = "Mark cleared. Second mark: add a rule here."
+[node name="Credit" type="Label" parent="Overlay"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -52.0
+offset_right = 360.0
+offset_bottom = -20.0
+grow_vertical = 0
+theme = ExtResource("2_theme")
+theme_override_colors/font_color = Color(0.82, 0.78, 0.92, 0.7)
+text = "Made with Blazium"

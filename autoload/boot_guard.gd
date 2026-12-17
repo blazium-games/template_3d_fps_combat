@@ -50,4 +50,6 @@ func toggle_halt() -> bool:
 	halted = not halted
 	if get_tree() != null:
 		get_tree().paused = halted
+	if USE_3D and is_inside_tree():
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if halted else Input.MOUSE_MODE_CAPTURED
 	return halted
