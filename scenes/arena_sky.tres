@@ -1,0 +1,30 @@
+[gd_resource type="Environment" load_steps=3 format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyLook"]
+sky_top_color = Color(0.24, 0.36, 0.62, 1)
+sky_horizon_color = Color(0.66, 0.7, 0.82, 1)
+ground_bottom_color = Color(0.14, 0.11, 0.2, 1)
+ground_horizon_color = Color(0.66, 0.7, 0.82, 1)
+sun_angle_max = 20.0
+
+[sub_resource type="Sky" id="SkyDome"]
+sky_material = SubResource("SkyLook")
+
+[resource]
+background_mode = 2
+sky = SubResource("SkyDome")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.8
+ambient_light_energy = 0.9
+tonemap_mode = 3
+tonemap_white = 6.0
+ssao_enabled = true
+ssao_intensity = 1.5
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+glow_hdr_threshold = 1.2
+fog_enabled = true
+fog_light_color = Color(0.55, 0.5, 0.72, 1)
+fog_density = 0.008
+fog_sky_affect = 0.3
