@@ -26,7 +26,8 @@ var caster_rest: Transform3D
 @onready var aim: Label = $Overlay/Aim
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if not OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	caster_rest = caster.transform
 	_build_pips($Overlay/Hud/StatusBox/Lines/MarkPips, 4)
 	_build_pips($Overlay/Hud/AmmoBox/Rows/RoundPips, 6)
@@ -40,6 +41,12 @@ func _notification(what: int) -> void:
 		var veil := get_node_or_null("Overlay/Veil") as CanvasItem
 		if veil != null:
 			veil.visible = what == NOTIFICATION_PAUSED
+
+func _input(event: InputEvent) -> void:
+	# Browsers accept pointer lock only during a user gesture.
+	if OS.has_feature("web") and not get_tree().paused and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
